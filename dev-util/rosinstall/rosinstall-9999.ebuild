@@ -31,9 +31,9 @@ IUSE="test"
 
 RDEPEND="
 	dev-python/catkin_pkg[${PYTHON_USEDEP}]
-	dev-python/vcstools[${PYTHON_USEDEP}]
+	>=dev-python/vcstools-0.1.38[${PYTHON_USEDEP}]
 	dev-python/rosdistro[${PYTHON_USEDEP}]
-	dev-util/wstool[${PYTHON_USEDEP}]
+	>=dev-util/wstool-0.1.12[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]"
 DEPEND="${RDEPEND}
 	test? (

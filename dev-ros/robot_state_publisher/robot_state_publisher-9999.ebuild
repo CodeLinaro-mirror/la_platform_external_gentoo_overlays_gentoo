@@ -20,8 +20,8 @@ RDEPEND="
 	dev-ros/roscpp
 	dev-ros/rosconsole
 	dev-ros/rostime
-	dev-ros/tf
-	dev-ros/tf_conversions
+	dev-ros/tf2_ros
+	dev-ros/tf2_kdl
 	dev-ros/kdl_conversions
 	dev-ros/sensor_msgs
 "

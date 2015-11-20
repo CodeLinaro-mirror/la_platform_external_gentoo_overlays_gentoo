@@ -31,7 +31,7 @@ IUSE="test"
 
 RDEPEND="
 	dev-python/pyyaml[${PYTHON_USEDEP}]
-	dev-python/vcstools[${PYTHON_USEDEP}]
+	>=dev-python/vcstools-0.1.38[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}
 	dev-python/sphinx
