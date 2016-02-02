@@ -34,11 +34,6 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	virtual/pkgconfig"
 
-src_prepare() {
-	sed -e 's/DESTINATION lib/DESTINATION ${CMAKE_INSTALL_LIBDIR}/g' \
-		-i src/CMakeLists.txt || die
-}
-
 src_configure() {
 	local mycmakeargs=(
 		"-DFCL_USE_SSE=$(usex cpu_flags_x86_sse TRUE FALSE)"

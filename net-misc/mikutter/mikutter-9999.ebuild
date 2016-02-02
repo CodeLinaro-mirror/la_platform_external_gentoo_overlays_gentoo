@@ -25,24 +25,30 @@ HOMEPAGE="http://mikutter.hachune.net/"
 
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="+libnotify sound"
+IUSE="+libnotify"
 
 DEPEND=""
 RDEPEND="
 	libnotify? ( x11-libs/libnotify )
-	sound? ( media-sound/alsa-utils )"
+	media-sound/alsa-utils"
 
 ruby_add_rdepend "dev-ruby/addressable
-	dev-ruby/bsearch
 	dev-ruby/delayer
+	dev-ruby/delayer-deferred
+	dev-ruby/httpclient
 	dev-ruby/json
-	dev-ruby/memoize
+	dev-ruby/instance_storage
+	dev-ruby/memoist
 	>=dev-ruby/moneta-0.7
+	dev-ruby/nokogiri
 	>=dev-ruby/oauth-0.4.7
+	dev-ruby/pluggaloid
 	dev-ruby/rcairo
 	>=dev-ruby/ruby-gettext-3.0.1
 	>=dev-ruby/ruby-gtk2-2.2.0
 	dev-ruby/ruby-hmac
+	dev-ruby/totoridipjp
+	dev-ruby/twitter-text
 	dev-ruby/typed-array
 	virtual/ruby-ssl"
 
@@ -57,9 +63,9 @@ all_ruby_unpack() {
 each_ruby_install() {
 	local rubyversion
 
-	if use ruby_targets_ruby22; then
-		rubyversion=ruby22
-	elif use ruby_targets_ruby21; then
+	#if use ruby_targets_ruby22; then
+	#	rubyversion=ruby22
+	if use ruby_targets_ruby21; then
 		rubyversion=ruby21
 	elif use ruby_targets_ruby20; then
 		rubyversion=ruby20

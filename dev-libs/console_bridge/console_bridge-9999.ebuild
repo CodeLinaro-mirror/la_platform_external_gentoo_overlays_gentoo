@@ -28,8 +28,3 @@ IUSE=""
 
 RDEPEND="dev-libs/boost:=[threads]"
 DEPEND="${RDEPEND}"
-
-src_prepare() {
-	sed -i -e "s/DESTINATION lib/DESTINATION $(get_libdir)/" CMakeLists.txt || die
-	cmake-utils_src_prepare
-}

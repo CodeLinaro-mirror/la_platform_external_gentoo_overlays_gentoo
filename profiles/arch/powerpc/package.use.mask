@@ -126,10 +126,6 @@ media-video/mpv doc-pdf
 # dependency sci-libs/vtk not keyworded on ppc yet
 media-libs/opencv vtk
 
-# Julian Ospald <hasufell@gentoo.org> (20 Apr 2014)
-# Missing keywords, bug #508226
-media-video/mpv sdl
-
 # Johannes Huber <johu@gentoo.org> (16 Apr 2014)
 # unkeyworded deps
 kde-apps/gwenview semantic-desktop
@@ -159,10 +155,6 @@ gnome-base/gnome classic extras
 # Mark Wright <gienah@gentoo.org> (26 Oct 2013)
 # template-haskell not yet available
 dev-haskell/dataenc test
-
-# Tom Wijsman <TomWij@gentoo.org> (16 Oct 2013)
-# Mask luajit on ~media-video/mpv-0.2.0 because it only has amd64 x86 keywords. See bug #488318.
->=media-video/mpv-0.2.0 luajit
 
 # Johannes Huber <johu@gentoo.org> (15 Sep 2013)
 # # Depends on kde-misc/networkmanagement, not keyworded yet.
@@ -307,11 +299,6 @@ app-text/asciidoc test
 # Justin Lecher <jlec@gentoo.org> (01 Nov 2010)
 # Deps not Keyworded
 sci-chemistry/apbs fetk
-
-# Vlastimil Babka <caster@gentoo.org> (13 Oct 2010)
-# dev-util/systemtap not keyworded on ppc arches. Note that this currently applies for java-overlay
-# icedtea only, but the plan is to move it to main tree.
-dev-java/icedtea systemtap
 
 # Alexey Shvetsov <alexxy@gentoo.org> (22 Aug 2010)
 # sci-chemistry/msms not available for this arch

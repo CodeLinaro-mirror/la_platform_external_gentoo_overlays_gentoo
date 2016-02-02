@@ -11,7 +11,7 @@ if [ "${PV#9999}" != "${PV}" ] ; then
 	EGIT_REPO_URI="https://github.com/ultravideo/kvazaar"
 fi
 
-inherit multilib multilib-minimal toolchain-funcs ${SCM}
+inherit multilib autotools multilib-minimal toolchain-funcs ${SCM}
 
 DESCRIPTION="An open-source HEVC encoder"
 HOMEPAGE="http://ultravideo.cs.tut.fi/ https://github.com/ultravideo/kvazaar"
@@ -22,12 +22,12 @@ if [ "${PV#9999}" = "${PV}" ] ; then
 fi
 
 LICENSE="LGPL-2.1"
-SLOT="0"
+# subslot = libkvazaar major
+SLOT="0/3"
 IUSE="cpu_flags_x86_avx2 static-libs"
 
 DEPEND=""
 RDEPEND="${DEPEND}"
-S="${WORKDIR}/${P}/src"
 
 ASM_DEP=">=dev-lang/yasm-1.2.0"
 DEPEND="${DEPEND}
@@ -35,29 +35,17 @@ DEPEND="${DEPEND}
 	abi_x86_64? ( ${ASM_DEP} )"
 
 src_prepare() {
-	multilib_copy_sources
+	eautoreconf
 }
 
 multilib_src_compile() {
-	tc-export CC
-	emake \
-		ARCH="${CHOST%%-*}" \
-		$(usex cpu_flags_x86_avx2 "" "KVZ_DISABLE_AVX2=true") \
-		lib-shared \
-		$(usex static-libs "lib-static" "") \
-		$(multilib_is_native_abi && echo cli)
-}
-
-multilib_src_install() {
-	emake \
-		DESTDIR="${D}" \
-		PREFIX="${EPREFIX}/usr" \
-		LIBDIR="${EPREFIX}/usr/$(get_libdir)" \
-		install-pc install-lib \
-		$(usex static-libs "install-static" "") \
-		$(multilib_is_native_abi && echo install-prog)
+	ECONF_SOURCE="${S}" \
+		econf \
+			--docdir "/usr/share/doc/${PF}" \
+			$(use_enable static-libs static) \
+			$(use_enable cpu_flags_x86_avx2 asm)
 }
 
 multilib_src_install_all() {
-	dodoc "${WORKDIR}/${P}/README.md" "${WORKDIR}/${P}/CREDITS" "${WORKDIR}/${P}/doc/"*.txt
+	find "${ED}" -name '*.la' -delete
 }

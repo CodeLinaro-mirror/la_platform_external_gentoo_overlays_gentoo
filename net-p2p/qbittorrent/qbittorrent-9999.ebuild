@@ -1,11 +1,11 @@
-# Copyright 1999-2015 Gentoo Foundation
+# Copyright 1999-2016 Gentoo Foundation
 # Distributed under the terms of the GNU General Public License v2
 # $Id$
 
 EAPI=5
-PYTHON_COMPAT=( python2_7 )
+PYTHON_COMPAT=( python2_7 python3_{3,4,5} )
 
-inherit eutils python-r1 qt4-r2
+inherit eutils python-r1 qt4-r2 flag-o-matic
 
 DESCRIPTION="BitTorrent client in C++ and Qt"
 HOMEPAGE="http://www.qbittorrent.org/"
@@ -21,7 +21,7 @@ fi
 
 LICENSE="GPL-2"
 SLOT="0"
-IUSE="+dbus debug +qt4 qt5 webui +X"
+IUSE="+dbus debug qt4 +qt5 webui +X"
 REQUIRED_USE="
 	^^ ( qt4 qt5 )
 	dbus? ( X )
@@ -38,6 +38,7 @@ CDEPEND="
 		X? ( dev-qt/qtgui:4 )
 	)
 	qt5? (
+		dev-qt/qtconcurrent:5
 		dev-qt/qtcore:5
 		dev-qt/qtnetwork:5
 		dev-qt/qtxml:5
@@ -62,6 +63,9 @@ src_prepare() {
 }
 
 src_configure() {
+	# See bug 569062
+	append-cppflags "-DBOOST_NO_CXX11_REF_QUALIFIERS"
+
 	# Custom configure script, econf fails
 	local myconf=(
 		./configure
@@ -69,7 +73,7 @@ src_configure() {
 		--with-qtsingleapplication=system
 		$(use dbus  || echo --disable-qt-dbus)
 		$(use debug && echo --enable-debug)
-		$(use qt5   && echo --with-qt5)
+		$(use qt4   && echo --with-qt4)
 		$(use webui || echo --disable-webui)
 		$(use X     || echo --disable-gui)
 	)

@@ -1,6 +1,23 @@
-# Copyright 1999-2015 Gentoo Foundation
+# Copyright 1999-2016 Gentoo Foundation
 # Distributed under the terms of the GNU General Public License v2
 # $Id$
+
+# James Le Cuirot <chewi@gentoo.org) (30 Jan 2016)
+# scrollview requires SWT, which is currently unsupported on ARM.
+app-text/tesseract scrollview
+
+# Michael Weber <xmw@gentoo.org> (09 Jan 2016)
+# no arm support in media-libs/glfw
+app-text/mupdf opengl
+
+# Brian Evans <grknight@gentoo.org> (23 Nov 2015)
+# unmask galera for dev-db/mariadb
+>=dev-db/mariadb-10.1.0 -galera
+
+# Markus Meier <maekke@gentoo.org> (22 Nov 2015)
+# unmask scanner for net-print/hplip, bug #518456
+net-print/hplip -scanner kde
+media-gfx/xsane ocr
 
 # Pacho Ramos <pacho@gentoo.org> (15 Nov 2015)
 # Missing keywords
@@ -14,11 +31,6 @@ media-video/ffmpeg -mmal
 # unkeyworded deps, bug #555896
 sci-libs/armadillo mkl
 
-# James Le Cuirot <chewi@gentoo.org> (19 Oct 2015)
-# Issue with keywording sub-dependency jflex but this should be
-# resolved very shortly. Masking this now to unbreak the tree.
-dev-java/rhino test
-
 # Pawel Hajdan jr <phajdan.jr@gentoo.org> (15 Oct 2015)
 # Repoman reports dependency issues on arm.
 www-client/chromium system-ffmpeg
@@ -30,10 +42,6 @@ app-portage/g-sorcery bson
 # Ben de Groot <yngwin@gentoo.org> (03 May 2015)
 # media-libs/rubberband lacks arm keyword, bug 548446
 media-video/mpv rubberband
-
-# Patrick Lauer <patrick@gentoo.org> (20 Apr 2015)
-# kde-frameworks/*:5 not keyworded on arm
-net-irc/quassel qt5
 
 # Markos Chandras <hwoarang@gentoo.org> (18 Apr 2015)
 # samba-4 not keyworded on arm
@@ -110,10 +118,6 @@ net-im/prosody libevent mysql postgres sqlite
 # sci-libs/hdf is not supported on arm
 sci-libs/netcdf hdf
 
-# Markus Meier <maekke@gentoo.org> (23 Oct 2014)
-# Unkeyworded deps, bug #523468
-net-misc/networkmanager teamd
-
 # Markus Meier <maekke@gentoo.org> (24 Sep 2014)
 # Unkeyworded deps, bug #519618
 sys-block/fio glusterfs rbd
@@ -145,10 +149,6 @@ mail-filter/opendkim opendbx
 # Markus Meier <maekke@gentoo.org> (04 May 2014)
 # Unkeyworded deps, bug #507896
 dev-qt/qt-mobility messaging
-
-# Julian Ospald <hasufell@gentoo.org> (20 Apr 2014)
-# Missing keywords, bug #508226
-media-video/mpv sdl
 
 # S. Suominen <ssuominen@g.o> (17 Apr 2014)
 # First GTK+-3.x version of EasyTAG!
@@ -214,10 +214,6 @@ gnome-base/gnome classic extras
 # Benda Xu <heroxbd@gentoo.org> (31 Oct 2013)
 # Missing keywords from dev-ml/lablgtk, bug #487722
 net-p2p/mldonkey gtk guionly
-
-# Tom Wijsman <TomWij@gentoo.org> (16 Oct 2013)
-# Mask luajit on ~media-video/mpv-0.2.0 because it only has amd64 x86 keywords. See bug #488318.
->=media-video/mpv-0.2.0 luajit
 
 # Pacho Ramos <pacho@gentoo.org> (22 Sep 2013)
 # Missing keywords, bug #484734
@@ -478,10 +474,6 @@ net-misc/mediatomb lastfm
 # Raúl Porcel <armin76@gentoo.org> (28 Mar 2010)
 # Needs kde-4 stable
 dev-vcs/subversion kde
-
-# Raúl Porcel <armin76@gentoo.org> (20 Jan 2010)
-# Needs mplayer
-kde-base/dolphin thumbnail
 
 # Markus Meier <maekke@gentoo.org> (27 Sep 2009)
 # mask media-gfx/imagemagick[autotrace] as autotrace is not keyworded

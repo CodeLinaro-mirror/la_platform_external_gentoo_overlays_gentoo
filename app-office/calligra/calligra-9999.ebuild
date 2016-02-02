@@ -21,7 +21,7 @@ case ${PV} in
 	2.[456789].[789]?)
 		# beta or rc releases
 		SRC_URI="mirror://kde/unstable/${P}/${P}.tar.xz" ;;
-	2.[456789].?)
+	2.[456789].?|2.[456789].??)
 		# stable releases
 		SRC_URI="mirror://kde/stable/${P}/${P}.tar.xz" ;;
 	2.[456789].9999)
@@ -62,7 +62,6 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	$(add_kdeapps_dep knewstuff)
 	dev-lang/perl
 	dev-libs/boost
 	dev-qt/qtcore:4[exceptions]
@@ -93,7 +92,7 @@ RDEPEND="
 	jpeg2k? ( media-libs/openjpeg:0 )
 	kdcraw? ( $(add_kdeapps_dep libkdcraw) )
 	kde? ( $(add_kdebase_dep kactivities) )
-	kdepim? ( $(add_kdebase_dep kdepimlibs) )
+	kdepim? ( $(add_kdeapps_dep kdepimlibs) )
 	lcms? (
 		media-libs/lcms:2
 		x11-libs/libX11
@@ -141,8 +140,6 @@ PDEPEND=">=app-office/calligra-l10n-${LANGVERSION}"
 # bug 394273
 RESTRICT=test
 
-PATCHES=( "${FILESDIR}/${PN}-2.9.6-ghns-linking.patch" )
-
 pkg_pretend() {
 	check-reqs_pkg_pretend
 }
@@ -167,7 +164,6 @@ src_configure() {
 
 	# first write out things we want to hard-enable
 	mycmakeargs+=(
-		"-DGHNS=ON"
 		"-DWITH_Iconv=ON"            # available on all supported arches and many more
 	)
 

@@ -24,7 +24,7 @@ RDEPEND="dev-haskell/cairo:=
 	dev-haskell/glib:=
 	>=dev-haskell/gtk3-0.13.7:0=
 	>=dev-haskell/hgettext-0.1.5:=
-	dev-haskell/mtl:=
+	>=dev-haskell/mtl-2.2.1:=
 	dev-haskell/pango:=
 	dev-haskell/parsec:=
 	dev-haskell/pcap:=
